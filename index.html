@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Diskrit - Fungsi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.birds.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .math-formula {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        .vanta-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-function text-2xl text-indigo-600 mr-3"></i>
+                    <span class="text-xl font-bold text-gray-800">Matematika Diskrit</span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#definisi" class="text-gray-700 hover:text-indigo-600 transition">Definisi</a>
+                    <a href="#sifat" class="text-gray-700 hover:text-indigo-600 transition">Sifat Fungsi</a>
+                    <a href="#komposisi" class="text-gray-700 hover:text-indigo-600 transition">Komposisi & Invers</a>
+                    <a href="#kalkulator" class="text-gray-700 hover:text-indigo-600 transition">Kalkulator</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg relative h-96 flex items-center justify-center overflow-hidden">
+        <div id="vanta-bg" class="vanta-canvas"></div>
+        <div class="content-overlay text-center text-white">
+            <h1 class="text-5xl font-bold mb-4">Fungsi dalam Matematika Diskrit</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">Memahami konsep dasar fungsi, operasi, sifat-sifat, dan
+                aplikasinya dalam dunia komputasi</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Definisi Fungsi -->
+        <section id="definisi" class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-book text-indigo-600 mr-3"></i>
+                    Definisi Fungsi
+                </h2>
+
+                <div class="prose max-w-none">
+                    <p class="text-lg text-gray-700 mb-6">
+                        Fungsi adalah sebuah relasi binary dimana masing-masing anggota dalam himpunan A (domain)
+                        hanya mempunyai satu bayangan pada himpunan B (kodomain).
+                    </p>
+
+                    <div class="math-formula p-6 rounded-lg mb-6">
+                        <h3 class="text-xl font-semibold mb-4">Notasi Fungsi</h3>
+                        <div class="text-center text-2xl font-mono bg-white p-4 rounded border">
+                            f: A → B
+                        </div>
+                        <p class="text-center mt-2 text-gray-600">dibaca "f adalah fungsi dari A ke dalam B"</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">Domain (Daerah Asal)</h4>
+                            <p class="text-blue-700">Himpunan A yang berisi semua elemen input fungsi</p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Kodomain (Daerah Kawan)</h4>
+                            <p class="text-green-700">Himpunan B yang berisi semua elemen output yang mungkin</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg">
+                        <h4 class="font-semibold text-yellow-800 mb-2">Range (Jangkauan)</h4>
+                        <p class="text-yellow-700">Subset dari kodomain yang berisi semua output aktual dari fungsi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contoh Fungsi -->
+        <section class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                    Contoh Fungsi
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Contoh 1: Fungsi Valid</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <p class="font-mono text-sm">A = {1, 2, 3}</p>
+                            <p class="font-mono text-sm">B = {a, b, c}</p>
+                            <p class="font-mono text-sm">f = {(1,a), (2,b), (3,c)}</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="diagram-container">
+                                <svg width="300" height="200" class="border rounded">
+                                    <!-- Domain -->
+                                    <circle cx="80" cy="60" r="30" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2" />
+                                    <text x="80" y="65" text-anchor="middle" class="text-sm font-semibold">1</text>
+                                    <circle cx="80" cy="120" r="30" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2" />
+                                    <text x="80" y="125" text-anchor="middle" class="text-sm font-semibold">2</text>
+                                    <circle cx="80" cy="180" r="30" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2" />
+                                    <text x="80" y="185" text-anchor="middle" class="text-sm font-semibold">3</text>
+
+                                    <!-- Codomain -->
+                                    <circle cx="220" cy="60" r="30" fill="#dcfce7" stroke="#22c55e" stroke-width="2" />
+                                    <text x="220" y="65" text-anchor="middle" class="text-sm font-semibold">a</text>
+                                    <circle cx="220" cy="120" r="30" fill="#dcfce7" stroke="#22c55e" stroke-width="2" />
+                                    <text x="220" y="125" text-anchor="middle" class="text-sm font-semibold">b</text>
+                                    <circle cx="220" cy="180" r="30" fill="#dcfce7" stroke="#22c55e" stroke-width="2" />
+                                    <text x="220" y="185" text-anchor="middle" class="text-sm font-semibold">c</text>
+
+                                    <!-- Arrows -->
+                                    <line x1="110" y1="60" x2="190" y2="60" stroke="#374151" stroke-width="2"
+                                        marker-end="url(#arrowhead)" />
+                                    <line x1="110" y1="120" x2="190" y2="120" stroke="#374151" stroke-width="2"
+                                        marker-end="url(#arrowhead)" />
+                                    <line x1="110" y1="180" x2="190" y2="180" stroke="#374151" stroke-width="2"
+                                        marker-end="url(#arrowhead)" />
+
+                                    <defs>
+                                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5"
+                                            orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#374151" />
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mt-4">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Fungsi Valid: Setiap elemen domain memiliki tepat satu pasangan
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Contoh 2: Bukan Fungsi</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <p class="font-mono text-sm">A = {1, 2, 3}</p>
+                            <p class="font-mono text-sm">B = {a, b, c}</p>
+                            <p class="font-mono text-sm">f = {(1,a), (1,b), (2,c)}</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="diagram-container">
+                                <svg width="300" height="200" class="border rounded">
+                                    <!-- Domain -->
+                                    <circle cx="80" cy="60" r="30" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2" />
+                                    <text x="80" y="65" text-anchor="middle" class="text-sm font-semibold">1</text>
+                                    <circle cx="80" cy="120" r="30" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2" />
+                                    <text x="80" y="125" text-anchor="middle" class="text-sm font-semibold">2</text>
+                                    <circle cx="80" cy="180" r="30" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2" />
+                                    <text x="80" y="185" text-anchor="middle" class="text-sm font-semibold">3</text>
+
+                                    <!-- Codomain -->
+                                    <circle cx="220" cy="60" r="30" fill="#dcfce7" stroke="#22c55e" stroke-width="2" />
+                                    <text x="220" y="65" text-anchor="middle" class="text-sm font-semibold">a</text>
+                                    <circle cx="220" cy="120" r="30" fill="#dcfce7" stroke="#22c55e" stroke-width="2" />
+                                    <text x="220" y="125" text-anchor="middle" class="text-sm font-semibold">b</text>
+                                    <circle cx="220" cy="180" r="30" fill="#dcfce7" stroke="#22c55e" stroke-width="2" />
+                                    <text x="220" y="185" text-anchor="middle" class="text-sm font-semibold">c</text>
+
+                                    <!-- Arrows -->
+                                    <line x1="110" y1="50" x2="190" y2="50" stroke="#374151" stroke-width="2"
+                                        marker-end="url(#arrowhead2)" />
+                                    <line x1="110" y1="70" x2="190" y2="120" stroke="#374151" stroke-width="2"
+                                        marker-end="url(#arrowhead2)" />
+                                    <line x1="110" y1="120" x2="190" y2="180" stroke="#374151" stroke-width="2"
+                                        marker-end="url(#arrowhead2)" />
+
+                                    <defs>
+                                        <marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="10" refY="3.5"
+                                            orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#374151" />
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mt-4">
+                            <i class="fas fa-times-circle mr-2"></i>
+                            Bukan Fungsi: Elemen 1 memiliki dua bayangan (a dan b)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sifat Fungsi -->
+        <section id="sifat" class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-cogs text-purple-600 mr-3"></i>
+                    Sifat-Sifat Fungsi
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Injektif -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-arrow-right text-3xl text-blue-600 mb-2"></i>
+                            <h3 class="text-xl font-bold text-blue-800">Fungsi Injektif</h3>
+                            <p class="text-sm text-blue-600">(Fungsi Satu-Satu)</p>
+                        </div>
+                        <p class="text-blue-700 mb-4">
+                            Setiap elemen kodomain memiliki tepat satu pasangan di domain.
+                            Tidak ada dua elemen domain yang memiliki bayangan sama.
+                        </p>
+                        <div class="bg-white p-3 rounded text-sm">
+                            <strong>Syarat:</strong> Jika f(a) = f(b), maka a = b
+                        </div>
+                    </div>
+
+                    <!-- Surjektif -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-bullseye text-3xl text-green-600 mb-2"></i>
+                            <h3 class="text-xl font-bold text-green-800">Fungsi Surjektif</h3>
+                            <p class="text-sm text-green-600">(Fungsi Pada)</p>
+                        </div>
+                        <p class="text-green-700 mb-4">
+                            Setiap elemen kodomain memiliki pasangan di domain.
+                            Range = Kodomain
+                        </p>
+                        <div class="bg-white p-3 rounded text-sm">
+                            <strong>Syarat:</strong> Untuk setiap b ∈ B, ada a ∈ A sehingga f(a) = b
+                        </div>
+                    </div>
+
+                    <!-- Bijektif -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-exchange-alt text-3xl text-purple-600 mb-2"></i>
+                            <h3 class="text-xl font-bold text-purple-800">Fungsi Bijektif</h3>
+                            <p class="text-sm text-purple-600">(Korespondensi Satu-Satu)</p>
+                        </div>
+                        <p class="text-purple-700 mb-4">
+                            Fungsi yang sekaligus injektif dan surjektif.
+                            Setiap elemen domain berpasangan satu-satu dengan elemen kodomain.
+                        </p>
+                        <div class="bg-white p-3 rounded text-sm">
+                            <strong>Syarat:</strong> Injektif + Surjektif
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualisasi Sifat Fungsi -->
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold mb-4">Visualisasi Sifat Fungsi</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <h4 class="font-semibold mb-2">Injektif</h4>
+                            <svg width="250" height="150" class="border rounded mx-auto">
+                                <circle cx="50" cy="40" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="45" text-anchor="middle" class="text-xs">1</text>
+                                <circle cx="50" cy="80" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="85" text-anchor="middle" class="text-xs">2</text>
+                                <circle cx="50" cy="120" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="125" text-anchor="middle" class="text-xs">3</text>
+
+                                <circle cx="200" cy="40" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="45" text-anchor="middle" class="text-xs">a</text>
+                                <circle cx="200" cy="80" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="85" text-anchor="middle" class="text-xs">b</text>
+                                <circle cx="200" cy="120" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="125" text-anchor="middle" class="text-xs">c</text>
+                                <circle cx="200" cy="160" r="20" fill="#f3f4f6" stroke="#9ca3af" />
+                                <text x="200" y="165" text-anchor="middle" class="text-xs">d</text>
+
+                                <line x1="70" y1="40" x2="180" y2="40" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow3)" />
+                                <line x1="70" y1="80" x2="180" y2="80" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow3)" />
+                                <line x1="70" y1="120" x2="180" y2="120" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow3)" />
+
+                                <defs>
+                                    <marker id="arrow3" markerWidth="8" markerHeight="6" refX="8" refY="3"
+                                        orient="auto">
+                                        <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <div class="text-center">
+                            <h4 class="font-semibold mb-2">Surjektif</h4>
+                            <svg width="250" height="150" class="border rounded mx-auto">
+                                <circle cx="50" cy="40" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="45" text-anchor="middle" class="text-xs">1</text>
+                                <circle cx="50" cy="80" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="85" text-anchor="middle" class="text-xs">2</text>
+                                <circle cx="50" cy="120" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="125" text-anchor="middle" class="text-xs">3</text>
+
+                                <circle cx="200" cy="40" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="45" text-anchor="middle" class="text-xs">a</text>
+                                <circle cx="200" cy="80" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="85" text-anchor="middle" class="text-xs">b</text>
+                                <circle cx="200" cy="120" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="125" text-anchor="middle" class="text-xs">c</text>
+
+                                <line x1="70" y1="40" x2="180" y2="40" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow4)" />
+                                <line x1="70" y1="80" x2="180" y2="120" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow4)" />
+                                <line x1="70" y1="120" x2="180" y2="80" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow4)" />
+
+                                <defs>
+                                    <marker id="arrow4" markerWidth="8" markerHeight="6" refX="8" refY="3"
+                                        orient="auto">
+                                        <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <div class="text-center">
+                            <h4 class="font-semibold mb-2">Bijektif</h4>
+                            <svg width="250" height="150" class="border rounded mx-auto">
+                                <circle cx="50" cy="40" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="45" text-anchor="middle" class="text-xs">1</text>
+                                <circle cx="50" cy="80" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="85" text-anchor="middle" class="text-xs">2</text>
+                                <circle cx="50" cy="120" r="20" fill="#dbeafe" stroke="#3b82f6" />
+                                <text x="50" y="125" text-anchor="middle" class="text-xs">3</text>
+
+                                <circle cx="200" cy="40" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="45" text-anchor="middle" class="text-xs">a</text>
+                                <circle cx="200" cy="80" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="85" text-anchor="middle" class="text-xs">b</text>
+                                <circle cx="200" cy="120" r="20" fill="#dcfce7" stroke="#22c55e" />
+                                <text x="200" y="125" text-anchor="middle" class="text-xs">c</text>
+
+                                <line x1="70" y1="40" x2="180" y2="40" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow5)" />
+                                <line x1="70" y1="80" x2="180" y2="80" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow5)" />
+                                <line x1="70" y1="120" x2="180" y2="120" stroke="#374151" stroke-width="2"
+                                    marker-end="url(#arrow5)" />
+
+                                <defs>
+                                    <marker id="arrow5" markerWidth="8" markerHeight="6" refX="8" refY="3"
+                                        orient="auto">
+                                        <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Operasi Fungsi -->
+        <section class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-calculator text-orange-600 mr-3"></i>
+                    Operasi pada Fungsi
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Operasi Aritmatika</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-mono text-lg">(f + g)(x) = f(x) + g(x)</div>
+                                <p class="text-sm text-gray-600 mt-1">Penjumlahan fungsi</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-mono text-lg">(f - g)(x) = f(x) - g(x)</div>
+                                <p class="text-sm text-gray-600 mt-1">Pengurangan fungsi</p>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <div class="font-mono text-lg">(f × g)(x) = f(x) × g(x)</div>
+                                <p class="text-sm text-gray-600 mt-1">Perkalian fungsi</p>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <div class="font-mono text-lg">(f ÷ g)(x) = f(x) ÷ g(x)</div>
+                                <p class="text-sm text-gray-600 mt-1">Pembagian fungsi (g(x) ≠ 0)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Contoh Operasi</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <p class="font-mono text-sm mb-2">Diketahui:</p>
+                            <p class="font-mono text-sm">f(x) = 2x + 3</p>
+                            <p class="font-mono text-sm">g(x) = x² - 1</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-mono text-sm">(f + g)(x) = (2x + 3) + (x² - 1) = x² + 2x + 2</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-mono text-sm">(f - g)(x) = (2x + 3) - (x² - 1) = -x² + 2x + 4</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-mono text-sm">(f × g)(x) = (2x + 3)(x² - 1) = 2x³ + 3x² - 2x - 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fungsi Komposisi dan Invers -->
+        <section id="komposisi" class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-link text-teal-600 mr-3"></i>
+                    Fungsi Komposisi dan Invers
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-indigo-700">Fungsi Komposisi</h3>
+                        <div class="math-formula p-6 rounded-lg mb-4">
+                            <div class="text-center text-2xl font-mono mb-2">
+                                (f ∘ g)(x) = f(g(x))
+                            </div>
+                            <p class="text-center text-gray-600">Fungsi g dikerjakan terlebih dahulu</p>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Contoh:</h4>
+                            <p class="font-mono text-sm mb-2">f(x) = 2x + 1</p>
+                            <p class="font-mono text-sm mb-2">g(x) = x²</p>
+                            <div class="border-t pt-2 mt-2">
+                                <p class="font-mono text-sm">(f ∘ g)(x) = f(x²) = 2x² + 1</p>
+                                <p class="font-mono text-sm">(g ∘ f)(x) = g(2x + 1) = (2x + 1)² = 4x² + 4x + 1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-green-700">Fungsi Invers</h3>
+                        <div class="math-formula p-6 rounded-lg mb-4">
+                            <div class="text-center text-2xl font-mono mb-2">
+                                f⁻¹(y) = x jika f(x) = y
+                            </div>
+                            <p class="text-center text-gray-600">Hanya fungsi bijektif yang memiliki invers</p>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Cara Mencari Invers:</h4>
+                            <ol class="list-decimal list-inside space-y-1 text-sm">
+                                <li>Tulis y = f(x)</li>
+                                <li>Sederhanakan persamaan</li>
+                                <li>Tukar x dan y</li>
+                                <li>Tulis f⁻¹(x) = ...</li>
+                            </ol>
+
+                            <div class="border-t pt-2 mt-2">
+                                <p class="font-mono text-sm mb-1">Contoh: f(x) = 2x + 3</p>
+                                <p class="font-mono text-sm">y = 2x + 3</p>
+                                <p class="font-mono text-sm">x = (y - 3)/2</p>
+                                <p class="font-mono text-sm">f⁻¹(x) = (x - 3)/2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kalkulator Fungsi -->
+        <section id="kalkulator" class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-calculator text-red-600 mr-3"></i>
+                    Kalkulator Diagram Fungsi
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Input Data</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Domain (pisahkan dengan
+                                    koma)</label>
+                                <input type="text" id="domain" placeholder="1,2,3,4,5"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p class="text-xs text-gray-500 mt-1">Masukkan angka integer, contoh: 1,2,3,4,5</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Kodomain (pisahkan dengan
+                                    koma)</label>
+                                <input type="text" id="codomain" placeholder="a,b,c,d,e"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p class="text-xs text-gray-500 mt-1">Masukkan string, contoh: a,b,c,d,e</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Relasi (format:
+                                    domain:codomain)</label>
+                                <textarea id="relasi" rows="4" placeholder="1:a&#10;2:b&#10;3:c&#10;4:d&#10;5:e"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                <p class="text-xs text-gray-500 mt-1">Setiap barang satu pasangan, contoh: 1:a</p>
+                            </div>
+
+                            <button onclick="analisisFungsi()"
+                                class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                                <i class="fas fa-chart-line mr-2"></i>
+                                Analisis Fungsi
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Hasil Analisis</h3>
+                        <div id="hasil-analisis" class="space-y-4">
+                            <div class="bg-gray-100 p-4 rounded-lg text-center text-gray-500">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Masukkan data dan klik "Analisis Fungsi" untuk melihat hasil
+                            </div>
+                        </div>
+
+                        <div id="diagram-container" class="mt-6 hidden">
+                            <h4 class="font-semibold mb-2">Diagram Fungsi</h4>
+                            <div id="diagram-svg" class="border rounded-lg p-4 bg-gray-50"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ini adalah operasi fungsi -->
+        <section id="kalkulator-operasi" class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-yellow-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-calculator text-yellow-600 mr-3"></i>
+                    Operasi Aljabar Fungsi
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Masukkan dua fungsi linear untuk melakukan operasi aritmatika.
+                            <br><span class="text-xs bg-gray-100 px-2 py-1 rounded">Contoh: f(x)=x+2 dan
+                                g(x)=2x-1</span>
+                        </p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700">Fungsi f(x)</label>
+                                <div class="flex items-center">
+                                    <span class="mr-2 font-mono font-bold">f(x) =</span>
+                                    <input type="text" id="op-f" placeholder="x + 4"
+                                        class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-yellow-500 font-mono">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700">Fungsi g(x)</label>
+                                <div class="flex items-center">
+                                    <span class="mr-2 font-mono font-bold">g(x) =</span>
+                                    <input type="text" id="op-g" placeholder="2x - 1"
+                                        class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-yellow-500 font-mono">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mt-6">
+                            <button onclick="hitungOperasi('tambah')"
+                                class="bg-blue-100 text-blue-700 py-2 rounded hover:bg-blue-200 font-semibold border border-blue-300">
+                                (f + g)(x)
+                            </button>
+                            <button onclick="hitungOperasi('kurang')"
+                                class="bg-red-100 text-red-700 py-2 rounded hover:bg-red-200 font-semibold border border-red-300">
+                                (f - g)(x)
+                            </button>
+                            <button onclick="hitungOperasi('kali')"
+                                class="bg-green-100 text-green-700 py-2 rounded hover:bg-green-200 font-semibold border border-green-300">
+                                (f . g)(x)
+                            </button>
+                            <button onclick="hitungOperasi('bagi')"
+                                class="bg-purple-100 text-purple-700 py-2 rounded hover:bg-purple-200 font-semibold border border-purple-300">
+                                (f / g)(x)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 flex flex-col justify-center">
+                        <div id="hasil-operasi-container" class="hidden">
+                            <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-3">Hasil Operasi:</h3>
+                            <div id="langkah-operasi" class="font-mono text-sm text-gray-700 space-y-3">
+                            </div>
+                        </div>
+                        <div id="placeholder-operasi" class="text-center text-gray-400">
+                            <i class="fas fa-arrow-left mr-2"></i>Pilih operasi di samping
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ini adalah penutup -->
+        <!-- ini adalah kalkulator lanjutan -->
+        <section id="kalkulator-lanjutan" class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-pink-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-calculator text-pink-600 mr-3"></i>
+                    Kalkulator komposisi invers
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h3 class="text-xl font-bold text-indigo-700 mb-4">
+                            <i class="fas fa-link mr-2"></i>Komposisi (f ∘ g)(x)
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Mencari rumus fungsi baru dari f(g(x)).
+                            <br><span class="text-xs bg-yellow-100 px-2 py-1 rounded">Support: Fungsi Linear (ax +
+                                b)</span>
+                        </p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700">Rumus f(x)</label>
+                                <div class="flex items-center">
+                                    <span class="mr-2 font-mono font-bold">f(x) =</span>
+                                    <input type="text" id="aljabar-f" placeholder="3x + 2"
+                                        class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-indigo-500 font-mono">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700">Rumus g(x)</label>
+                                <div class="flex items-center">
+                                    <span class="mr-2 font-mono font-bold">g(x) =</span>
+                                    <input type="text" id="aljabar-g" placeholder="2x - 5"
+                                        class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-indigo-500 font-mono">
+                                </div>
+                            </div>
+                            <button onclick="hitungKomposisiAljabar()"
+                                class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition">
+                                Hitung (f ∘ g)(x)
+                            </button>
+                        </div>
+
+                        <div id="hasil-komposisi-aljabar"
+                            class="mt-4 hidden p-4 bg-white border border-indigo-100 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 border-b pb-2 mb-2">Penyelesaian:</h4>
+                            <div class="font-mono text-sm text-gray-700 space-y-2" id="langkah-komposisi"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h3 class="text-xl font-bold text-pink-700 mb-4">
+                            <i class="fas fa-exchange-alt mr-2"></i>Invers f⁻¹(x)
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Mencari kebalikan fungsi y = f(x).
+                            <br><span class="text-xs bg-yellow-100 px-2 py-1 rounded">Support: Fungsi Linear (ax +
+                                b)</span>
+                        </p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700">Rumus f(x)</label>
+                                <div class="flex items-center">
+                                    <span class="mr-2 font-mono font-bold">f(x) =</span>
+                                    <input type="text" id="aljabar-invers-input" placeholder="3x - 6"
+                                        class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-pink-500 font-mono">
+                                </div>
+                            </div>
+                            <button onclick="hitungInversAljabar()"
+                                class="w-full bg-pink-600 text-white py-2 rounded hover:bg-pink-700 transition">
+                                Hitung Invers
+                            </button>
+                        </div>
+
+                        <div id="hasil-invers-aljabar"
+                            class="mt-4 hidden p-4 bg-white border border-pink-100 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 border-b pb-2 mb-2">Langkah-langkah:</h4>
+                            <div class="font-mono text-sm text-gray-700 space-y-2" id="langkah-invers"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ini penutup kalkulator lanjutan -->
+
+        <!-- Code Explanation -->
+        <section class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-code text-green-600 mr-3"></i>
+                    Penjelasan Kode
+                </h2>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Fungsi Analisis Utama</h3>
+                        <div class="code-block p-4 rounded-lg overflow-x-auto">
+                            <pre class="text-sm"><code>function analisisFungsi() {
+    // 1. Mengambil input dari user
+    const domain = document.getElementById('domain').value.split(',').map(x => x.trim());
+    const codomain = document.getElementById('codomain').value.split(',').map(x => x.trim());
+    const relasiText = document.getElementById('relasi').value.trim();
+    
+    // 2. Memvalidasi input tidak kosong
+    if (!domain[0] || !codomain[0] || !relasiText) {
+        alert('Mohon lengkapi semua field input!');
+        return;
+    }
+    
+    // 3. Memproses relasi menjadi pasangan terurut
+    const relasi = relasiText.split('\n').map(line => {
+        const [d, c] = line.split(':');
+        return { domain: d.trim(), codomain: c.trim() };
+    });
+    
+    // 4. Memvalidasi apakah semua elemen ada di domain/codomain
+    // ... (validasi detail)
+    
+    // 5. Melakukan analisis fungsi
+    const hasil = evaluasiFungsi(domain, codomain, relasi);
+    
+    // 6. Menampilkan hasil
+    tampilkanHasil(hasil);
+    
+    // 7. Membuat diagram visual
+    buatDiagram(domain, codomain, relasi);
+}</code></pre>
+                        </div>
+                        <div class="mt-3 text-sm text-gray-600">
+                            <p><strong>Penjelasan:</strong> Fungsi ini mengambil input dari form, memvalidasi data,
+                                memproses relasi, dan memanggil fungsi analisis.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Fungsi Evaluasi Fungsi</h3>
+                        <div class="code-block p-4 rounded-lg overflow-x-auto">
+                            <pre class="text-sm"><code>function evaluasiFungsi(domain, codomain, relasi) {
+    // 1. Mengecek apakah setiap elemen domain memiliki tepat satu pasangan
+    const domainMapping = {};
+    let isFungsi = true;
+    let alasanBukanFungsi = '';
+    
+    for (const rel of relasi) {
+        if (domainMapping[rel.domain]) {
+            isFungsi = false;
+            alasanBukanFungsi = `Elemen '${rel.domain}' memiliki lebih dari satu bayangan`;
+            break;
+        }
+        domainMapping[rel.domain] = rel.codomain;
+    }
+    
+    // 2. Mengecek apakah semua elemen domain terpetakan
+    for (const d of domain) {
+        if (!domainMapping[d]) {
+            isFungsi = false;
+            alasanBukanFungsi = `Elemen '${d}' tidak memiliki bayangan`;
+            break;
+        }
+    }
+    
+    // 3. Jika adalah fungsi, evaluasi sifat-sifatnya
+    if (isFungsi) {
+        const isInjektif = cekInjektif(relasi);
+        const isSurjektif = cekSurjektif(codomain, relasi);
+        const isBijektif = isInjektif && isSurjektif;
+        
+        return {
+            isFungsi: true,
+            isInjektif,
+            isSurjektif,
+            isBijektif,
+            domainMapping,
+            range: Object.values(domainMapping)
+        };
+    }
+    
+    return { isFungsi: false, alasanBukanFungsi };
+}</code></pre>
+                        </div>
+                        <div class="mt-3 text-sm text-gray-600">
+                            <p><strong>Penjelasan:</strong> Fungsi ini mengecek definisi fungsi dan mengevaluasi
+                                sifat-sifat injektif, surjektif, dan bijektif.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Fungsi Cek Injektif</h3>
+                        <div class="code-block p-4 rounded-lg overflow-x-auto">
+                            <pre class="text-sm"><code>function cekInjektif(relasi) {
+    // 1. Membuat set untuk melacak bayangan yang sudah ada
+    const bayanganSet = new Set();
+    
+    // 2. Mengecek setiap pasangan relasi
+    for (const rel of relasi) {
+        // 3. Jika bayangan sudah ada di set, berarti bukan injektif
+        if (bayanganSet.has(rel.codomain)) {
+            return false;
+        }
+        // 4. Menambahkan bayangan ke set
+        bayanganSet.add(rel.codomain);
+    }
+    
+    // 5. Jika tidak ada bayangan yang sama, fungsi adalah injektif
+    return true;
+}</code></pre>
+                        </div>
+                        <div class="mt-3 text-sm text-gray-600">
+                            <p><strong>Penjelasan:</strong> Fungsi ini mengecek apakah setiap elemen kodomain memiliki
+                                tepat satu pasangan di domain.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Fungsi Cek Surjektif</h3>
+                        <div class="code-block p-4 rounded-lg overflow-x-auto">
+                            <pre class="text-sm"><code>function cekSurjektif(codomain, relasi) {
+    // 1. Membuat set dari semua bayangan yang ada
+    const bayanganSet = new Set(relasi.map(r => r.codomain));
+    
+    // 2. Mengecek apakah semua elemen codomain ada di bayangan
+    for (const c of codomain) {
+        if (!bayanganSet.has(c)) {
+            return false;
+        }
+    }
+    
+    // 3. Jika semua elemen codomain terpetakan, fungsi adalah surjektif
+    return true;
+}</code></pre>
+                        </div>
+                        <div class="mt-3 text-sm text-gray-600">
+                            <p><strong>Penjelasan:</strong> Fungsi ini mengecek apakah setiap elemen codomain memiliki
+                                pasangan di domain.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-300">&copy; 2024 Matematika Diskrit - Fungsi. Dibuat dengan ❤️ untuk pendidikan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
